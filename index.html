@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock My Burger | Cardápio digital (prévia de demonstração)</title>
+<meta name="description" content="Conceito de cardápio digital para hamburgueria, criado como demonstração. Monte o pedido e envie pronto pelo WhatsApp.">
+<meta name="theme-color" content="#171513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#171513;--bk2:#211e1b;--or:#ff7a00;--or2:#ff9a2e;--cr:#fff3d6;--cr2:#fffaf0;--mut:#8d8478;--fh:'Bowlby One','Archivo Black',Impact,sans-serif;--fb:'Archivo',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--tt:74px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{background:var(--bk);color:var(--cr);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--or);color:var(--bk)}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.prog{position:fixed;top:0;left:0;right:0;height:5px;background:var(--or);transform:scaleX(0);transform-origin:0 50%;z-index:200}
+/* loader */
+.ld{position:fixed;inset:0;z-index:300;background:var(--or);color:var(--bk);display:grid;place-items:center;align-content:center;gap:18px;text-align:center}
+.ld .nm{font-family:var(--fh);font-size:clamp(2.4rem,9vw,6.2rem);line-height:1;text-transform:uppercase;display:flex;gap:.28em;flex-wrap:wrap;justify-content:center;overflow:hidden;padding:.06em .1em}
+.ld .nm i{font-style:normal;display:inline-block}
+.ld .bw{width:min(320px,64vw);height:8px;border:3px solid var(--bk);background:transparent}
+.ld .bw b{display:block;height:100%;background:var(--bk);transform:scaleX(0);transform-origin:0 50%}
+.ld .ct{font-family:var(--fh);font-size:1rem;letter-spacing:.1em}
+.ld small{font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.72rem}
+/* header */
+header.top{position:fixed;inset:0 0 auto;z-index:100;transition:transform .5s var(--ease),background .3s}
+header.top.hide{transform:translateY(-110%)}
+header.top.solid{background:rgba(23,21,19,.92);backdrop-filter:blur(10px)}
+.hin{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fh);font-size:1.25rem;text-transform:uppercase;letter-spacing:.01em}
+.logo b{color:var(--or);font-weight:400}
+.logo svg{width:26px;height:26px}
+.demo-pill{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:2px solid var(--cr);padding:7px 12px;color:var(--cr)}
+.demo-pill em{font-style:normal;color:var(--or)}
+.bagbtn{position:relative;display:flex;align-items:center;gap:9px;background:var(--or);color:var(--bk);font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;padding:11px 18px;border:3px solid var(--bk);box-shadow:4px 4px 0 var(--cr);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.bagbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--cr)}
+.bagbtn svg{width:18px;height:18px}
+.bagbtn .n{background:var(--bk);color:var(--cr);min-width:22px;height:22px;display:grid;place-items:center;font-size:.74rem;padding:0 5px}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--fh);font-size:.95rem;text-transform:uppercase;letter-spacing:.02em;padding:16px 26px;background:var(--or);color:var(--bk);border:3px solid var(--bk);box-shadow:5px 5px 0 var(--cr);transition:box-shadow .2s var(--ease),transform .2s var(--ease)}
+.btn:hover{box-shadow:8px 8px 0 var(--cr)}
+.btn.ghost{background:transparent;color:var(--cr);border-color:var(--cr);box-shadow:5px 5px 0 var(--or)}
+.btn svg{width:18px;height:18px}
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--bk);overflow:hidden;padding:130px 0 120px;display:flex;align-items:center}
+.hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--or);z-index:3}
+.hero .slash{position:absolute;right:-6%;bottom:-2px;width:56%;height:140px;background:var(--or);clip-path:polygon(18% 100%,100% 0,100% 100%);z-index:1}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.tag{display:inline-block;background:var(--or);color:var(--bk);font-family:var(--fh);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;margin-bottom:22px}
+h1.big{font-family:var(--fh);font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(3rem,9.2vw,8rem);letter-spacing:-.01em}
+h1.big .ln{display:block;overflow:hidden;padding:.04em .06em .1em}
+h1.big .ln>span{display:block}
+h1.big .or{color:var(--or)}
+.hero p.lead{max-width:440px;margin:26px 0 34px;color:#d9cfbc;font-size:1.05rem}
+.hero p.lead b{color:var(--cr)}
+.hbtns{display:flex;gap:18px;flex-wrap:wrap}
+.hfig{position:relative;justify-self:center;width:min(100%,470px)}
+.hfig .frame{border:4px solid var(--cr);box-shadow:12px 12px 0 var(--or);background:var(--or);overflow:hidden;transform:rotate(2.5deg)}
+.hfig .frame img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.stamp{position:absolute;left:-54px;bottom:-34px;width:150px;height:150px;z-index:3}
+.stamp .disc{position:absolute;inset:0;border-radius:50%;background:var(--cr);border:4px solid var(--bk);box-shadow:5px 5px 0 var(--bk);display:grid;place-items:center;text-align:center;color:var(--bk);font-family:var(--fh);line-height:1}
+.stamp .disc span{font-size:1.9rem}
+.stamp .disc small{font-family:var(--fb);font-weight:800;font-size:.6rem;letter-spacing:.1em;display:block;margin-top:3px}
+.stamp svg.ring{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);animation:spin 18s linear infinite}
+.stamp svg.ring text{font-family:var(--fb);font-weight:800;font-size:11.5px;letter-spacing:.16em;fill:var(--or)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chip{position:absolute;background:var(--cr);color:var(--bk);font-family:var(--fh);font-size:.74rem;text-transform:uppercase;padding:8px 12px;border:3px solid var(--bk);box-shadow:4px 4px 0 var(--bk);z-index:3}
+.chip.c1{top:18px;right:-14px;transform:rotate(6deg)}
+.chip.c2{top:46%;left:-40px;transform:rotate(-7deg);background:var(--or)}
+/* marquee */
+.mq{position:relative;z-index:4;overflow:hidden;white-space:nowrap}
+.mq .row{display:flex;gap:40px;width:max-content;will-change:transform;font-family:var(--fh);text-transform:uppercase;padding:14px 0;font-size:clamp(1.1rem,2.6vw,1.9rem)}
+.mq.a{background:var(--or);color:var(--bk);transform:rotate(-1.4deg) scale(1.03);margin:-18px 0 0;border-top:4px solid var(--bk);border-bottom:4px solid var(--bk)}
+.mq.b{background:var(--bk);color:transparent;-webkit-text-stroke:1.5px var(--cr);margin-top:-6px;transform:rotate(1deg) scale(1.03);border-bottom:4px solid var(--or)}
+.mq .row span::after{content:"✦";margin-left:40px;color:var(--or);-webkit-text-stroke:0}
+.mq.a .row span::after{color:var(--bk)}
+/* units */
+.units{position:relative;background:var(--bk);padding:110px 0 100px;overflow:hidden}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.sh h2{font-family:var(--fh);font-weight:400;text-transform:uppercase;line-height:.95;font-size:clamp(2.4rem,6.4vw,5.2rem)}
+.sh p{max-width:340px;color:#d9cfbc}
+.eyebrow{display:inline-block;font-weight:800;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;border-bottom:4px solid var(--or);padding-bottom:6px;margin-bottom:18px}
+.ugrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.unit{position:relative;text-align:left;background:var(--bk2);border:3px solid var(--cr);box-shadow:7px 7px 0 var(--or);padding:22px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.unit:hover{transform:translate(-3px,-3px);box-shadow:10px 10px 0 var(--or)}
+.unit.sel{background:var(--or);color:var(--bk);border-color:var(--bk);box-shadow:7px 7px 0 var(--cr)}
+.unit .n{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--or);color:var(--bk);font-family:var(--fh);font-size:.82rem;margin-bottom:16px}
+.unit.sel .n{background:var(--bk);color:var(--or)}
+.unit h3{font-family:var(--fh);font-weight:400;font-size:1.5rem;text-transform:uppercase}
+.unit small{display:block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin:4px 0 18px}
+.unit .st{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;border-top:2px dashed currentColor;padding-top:14px}
+.unit .st i{font-style:normal;width:22px;height:22px;border:3px solid currentColor;display:grid;place-items:center;font-size:.8rem}
+.unit.sel .st i::before{content:"✓"}
+/* manifesto */
+.mani{background:var(--cr);color:var(--bk);padding:120px 0;position:relative;overflow:hidden}
+.mani .wrap{position:relative}
+.mani h2{font-family:var(--fh);font-weight:400;text-transform:uppercase;line-height:1.08;font-size:clamp(1.9rem,5vw,4rem);max-width:1000px}
+.mani h2 .w{opacity:.14;display:inline-block}
+.stats{display:flex;gap:46px;flex-wrap:wrap;margin-top:54px}
+.stats div b{display:block;font-family:var(--fh);font-weight:400;font-size:clamp(2.2rem,5vw,3.6rem);color:var(--or);text-shadow:3px 3px 0 var(--bk);line-height:1}
+.stats div span{font-weight:800;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+/* gallery */
+.gl{background:var(--bk);position:relative;overflow:hidden}
+.gl .head{padding:100px 0 30px}
+.gl .pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-bottom:60px}
+.hz{display:flex;gap:34px;padding:0 24px 0 max(24px,calc((100vw - 1240px)/2 + 24px));width:max-content}
+.card{width:min(62vw,720px);flex:none;display:grid;grid-template-columns:1.05fr .95fr;border:3px solid var(--cr);background:var(--bk2);box-shadow:9px 9px 0 var(--or)}
+.card .fr{background:var(--or);overflow:hidden;min-height:340px;position:relative}
+.card .fr img{width:112%;max-width:none;height:100%;object-fit:cover;position:absolute;left:-6%;top:0}
+.card .tx{padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.card .tx .no{font-family:var(--fh);color:var(--or);font-size:.9rem}
+.card h3{font-family:var(--fh);font-weight:400;font-size:clamp(1.5rem,3vw,2.2rem);line-height:1;text-transform:uppercase;margin:8px 0 12px}
+.card p{color:#d9cfbc;font-size:.95rem}
+.card .pr{font-family:var(--fh);font-size:1.7rem}
+.add.sm{padding:12px 18px;font-size:.8rem}
+/* menu */
+.menu{background:var(--cr);color:var(--bk);position:relative;padding:110px 0 120px}
+.menu .sh p{color:#5b5348}
+.menu .sh h2{text-shadow:5px 5px 0 var(--or)}
+.mw{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:36px;align-items:start}
+.tabs{position:sticky;top:var(--tt);z-index:40;display:flex;gap:10px;overflow-x:auto;padding:14px 0;background:var(--cr);border-bottom:3px solid var(--bk);margin-bottom:34px;scrollbar-width:none;transition:top .4s var(--ease)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:3px solid var(--bk);background:var(--cr2);padding:10px 18px;font-family:var(--fh);font-size:.82rem;text-transform:uppercase;box-shadow:3px 3px 0 var(--bk);transition:all .2s var(--ease)}
+.tab.on{background:var(--or);transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--bk)}
+.msec{scroll-margin-top:130px;margin-bottom:46px}
+.msec h3{font-family:var(--fh);font-weight:400;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.msec h3 small{font-family:var(--fb);font-size:.72rem;font-weight:800;letter-spacing:.12em;background:var(--bk);color:var(--cr);padding:5px 10px}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.pc{position:relative;display:grid;grid-template-columns:1fr 132px;gap:14px;background:var(--cr2);border:3px solid var(--bk);box-shadow:6px 6px 0 var(--bk);padding:16px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.pc:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--bk)}
+.pc.noimg{grid-template-columns:1fr}
+.pc h4{font-family:var(--fh);font-weight:400;font-size:1.05rem;text-transform:uppercase;line-height:1.1;margin-bottom:6px;padding-right:4px}
+.pc p{font-size:.84rem;color:#5b5348;line-height:1.4}
+.pc .ph{border:3px solid var(--bk);background:var(--or);aspect-ratio:1;overflow:hidden;align-self:start}
+.pc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.pc:hover .ph img{transform:scale(1.1) rotate(-2deg)}
+.pc .ft{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
+.price{font-family:var(--fh);font-size:1.2rem}
+.price s{font-family:var(--fb);font-size:.78rem;font-weight:700;opacity:.55;margin-right:6px}
+.badge{position:absolute;top:-12px;left:14px;background:var(--bk);color:var(--or);font-family:var(--fh);font-size:.62rem;text-transform:uppercase;padding:5px 9px;letter-spacing:.04em}
+.add{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:var(--bk);font-family:var(--fh);font-size:.74rem;text-transform:uppercase;padding:10px 14px;border:3px solid var(--bk);box-shadow:3px 3px 0 var(--bk);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+.add:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--bk)}
+.add:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--bk)}
+/* bag */
+.bag{position:sticky;top:calc(var(--tt) + 14px);background:var(--cr2);border:3px solid var(--bk);box-shadow:8px 8px 0 var(--bk);max-height:calc(100vh - 110px);display:flex;flex-direction:column;color:var(--bk)}
+.bag .bh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:3px solid var(--bk);background:var(--or)}
+.bag .bh h3{font-family:var(--fh);font-weight:400;font-size:1.15rem;text-transform:uppercase}
+.bag .bh .x{display:none;width:34px;height:34px;border:3px solid var(--bk);font-family:var(--fh);background:var(--cr2)}
+.bag .un{padding:10px 18px;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px dashed var(--bk);background:var(--cr)}
+.bag .un b{color:#c85a00}
+.bl{padding:6px 18px;overflow:auto;flex:1;min-height:120px}
+.empty{text-align:center;padding:34px 6px;color:#6b6256}
+.empty div{font-family:var(--fh);font-size:1.1rem;color:var(--bk);margin:10px 0 4px;text-transform:uppercase}
+.empty svg{width:52px;height:52px;margin:0 auto}
+.ci{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:2px dashed rgba(23,21,19,.25)}
+.ci .im{width:52px;height:52px;border:3px solid var(--bk);background:var(--or);overflow:hidden}
+.ci .im img{width:100%;height:100%;object-fit:cover}
+.ci .cn{font-weight:800;font-size:.88rem;line-height:1.2}
+.ci .cp{font-size:.74rem;color:#6b6256}
+.q{display:inline-flex;align-items:center;margin-top:5px;border:2px solid var(--bk)}
+.q button{width:26px;height:26px;font-family:var(--fh);font-size:.9rem;background:var(--cr)}
+.q button:hover{background:var(--or)}
+.q span{min-width:26px;text-align:center;font-weight:800;font-size:.82rem}
+.ci .ct2{font-family:var(--fh);font-size:.92rem}
+.bf{padding:14px 18px 18px;border-top:3px solid var(--bk);background:var(--cr)}
+.cup{display:flex;gap:8px;margin-bottom:10px}
+.cup input,.bf textarea,.bf input.nm{width:100%;font:inherit;font-size:.86rem;padding:10px 12px;border:3px solid var(--bk);background:var(--cr2);color:var(--bk);outline:none}
+.cup input:focus,.bf textarea:focus,.bf input.nm:focus{box-shadow:3px 3px 0 var(--or)}
+.cup button{flex:none;border:3px solid var(--bk);background:var(--bk);color:var(--cr);font-family:var(--fh);font-size:.7rem;text-transform:uppercase;padding:0 14px}
+.cmsg{font-size:.74rem;font-weight:700;min-height:1.1em;margin:-4px 0 8px}
+.bf textarea{resize:none;height:54px;margin-top:8px}
+.tot{display:flex;justify-content:space-between;font-size:.86rem;font-weight:700;margin-top:10px}
+.tot.g{font-family:var(--fh);font-size:1.25rem;margin-top:6px;font-weight:400}
+.send{width:100%;justify-content:center;margin-top:14px;font-family:var(--fh);font-size:.86rem;background:#25d366;color:var(--bk);border:3px solid var(--bk);box-shadow:4px 4px 0 var(--bk);padding:14px;display:flex;align-items:center;gap:10px;text-transform:uppercase;transition:transform .15s,box-shadow .15s}
+.send:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--bk)}
+.send svg{width:20px;height:20px}
+.clr{display:block;margin:10px auto 0;font-size:.74rem;font-weight:700;text-decoration:underline;color:#6b6256}
+.fab{display:none}
+.ovl{display:none}
+/* footer */
+footer{position:relative;background:var(--bk);padding:80px 0 56px;overflow:hidden}
+footer::before{content:"";position:absolute;left:0;top:-1px;width:48%;height:70px;background:var(--cr);clip-path:polygon(0 0,100% 0,0 100%)}
+footer .fin{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+footer h2{font-family:var(--fh);font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,8vw,6.5rem);line-height:.92}
+footer h2 .ln{display:block;overflow:hidden;padding:.04em .06em .1em}
+footer h2 .ln>span{display:block}
+footer h2 .or{color:var(--or)}
+footer .note{max-width:380px;font-size:.86rem;color:#d9cfbc;border:2px solid var(--cr);padding:16px}
+footer .note b{color:var(--or)}
+footer .legal{margin-top:44px;padding-top:20px;border-top:2px solid #3a342e;font-size:.76rem;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* toast & cursor */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,40px);opacity:0;pointer-events:none;background:var(--or);color:var(--bk);border:3px solid var(--bk);box-shadow:5px 5px 0 var(--bk);font-family:var(--fh);font-size:.78rem;text-transform:uppercase;padding:12px 18px;z-index:250;transition:all .35s var(--ease)}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.cur{position:fixed;left:0;top:0;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:var(--or);color:var(--bk);display:grid;place-items:center;font-family:var(--fh);font-size:.72rem;text-transform:uppercase;pointer-events:none;z-index:240;transform:scale(0);border:3px solid var(--bk)}
+.fly{position:fixed;z-index:260;width:60px;height:60px;border:3px solid var(--bk);background:var(--or);overflow:hidden;pointer-events:none}
+.fly img{width:100%;height:100%;object-fit:cover}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.bump{animation:bump .4s var(--ease)}
+/* responsive */
+@media(max-width:1000px){
+ .mw{grid-template-columns:minmax(0,1fr)}
+ .bag{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:86vh;z-index:230;transform:translateY(110%);transition:transform .45s var(--ease);box-shadow:0 -8px 0 var(--bk);border-width:3px 0 0}
+ .bag.on{transform:none}
+ .bag .bh .x{display:grid;place-items:center}
+ .ovl{display:block;position:fixed;inset:0;background:rgba(23,21,19,.66);z-index:220;opacity:0;pointer-events:none;transition:opacity .3s}
+ .ovl.on{opacity:1;pointer-events:auto}
+ .fab{position:fixed;left:14px;right:14px;bottom:14px;z-index:210;display:flex;justify-content:space-between;align-items:center;background:var(--or);color:var(--bk);border:3px solid var(--bk);box-shadow:5px 5px 0 var(--bk);padding:13px 18px;font-family:var(--fh);font-size:.82rem;text-transform:uppercase;transform:translateY(160%);transition:transform .4s var(--ease)}
+ .fab.on{transform:none}
+ .tabs{top:var(--tt)}
+ .toast{bottom:92px}
+}
+@media(max-width:860px){
+ .hero{padding:110px 0 100px}
+ .hero .wrap{grid-template-columns:1fr}
+ .hfig{width:min(88%,380px);margin-top:20px}
+ .stamp{left:-14px;width:116px;height:116px;bottom:-30px}
+ .stamp .disc span{font-size:1.4rem}
+ .chip.c2{left:-10px}.chip.c1{right:-6px}
+ .ugrid{grid-template-columns:1fr}
+ .demo-pill{display:none}
+ .pg{grid-template-columns:minmax(0,1fr)}
+ .card{width:88vw;grid-template-columns:1fr}
+ .card .fr{min-height:260px}
+ .hz{flex-direction:column;width:100%;padding:0 24px}
+ .card{width:100%}
+}
+@media(max-width:560px){.logo{font-size:1rem;gap:7px}.logo svg{width:22px;height:22px}.hin{padding:12px 16px}.bagbtn{padding:9px 12px;font-size:.75rem;gap:7px}.btn{padding:14px 18px;font-size:.85rem}}
+@media(max-width:420px){.pc{grid-template-columns:1fr 104px}}
+main,footer{overflow-x:clip}
+@media(prefers-reduced-motion:reduce){.stamp svg.ring{animation:none}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="ld" id="ld">
+  <small>Prévia de demonstração</small>
+  <div class="nm" id="ldnm"><i>Rock My</i><i>Burger</i></div>
+  <div class="bw"><b id="bar"></b></div>
+  <div class="ct" id="ct">00%</div>
+</div>
+<div class="cur" id="cur">Pedir</div>
+
+<header class="top" id="hd">
+  <div class="hin">
+    <a href="#top" class="logo"><img data-mi="logo" alt="Rock My Burger" style="width:36px;height:36px;border-radius:50%;object-fit:cover">Rock My <b>Burger</b></a>
+    <span class="demo-pill">Prévia · <em>site de demonstração</em></span>
+    <button class="bagbtn mg" id="bagbtn" aria-label="Abrir sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Sacola<span class="n" id="cartN">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero grain">
+  <div class="slash"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag" id="htag">Pedido rápido · prévia de demonstração</span>
+      <h1 class="big" id="h1"><span class="ln"><span>Pede teu</span></span><span class="ln"><span><span class="or">rock</span></span></span></h1>
+      <p class="lead">Hambúrguer artesanal na brasa + Rock&#8217;n Roll. <b>Monte o pedido aqui</b> e ele chega pronto no WhatsApp da unidade, sem app e sem cadastro.</p>
+      <div class="hbtns">
+        <a href="#cardapio" class="btn mg">Ver cardápio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a href="#unidades" class="btn ghost mg">Escolher unidade</a>
+      </div>
+    </div>
+    <div class="hfig" id="hfig">
+      <div class="frame" id="hfr"><img data-mi="hero" alt="Hambúrguer duplo da Rock My Burger" width="760" height="950"></div>
+      <span class="chip c1 fl">130g artesanal</span>
+      <span class="chip c2 fl">Na brasa</span>
+      <div class="stamp">
+        <svg class="ring" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-41,0 a41,41 0 1,1 82,0 a41,41 0 1,1 -82,0"/></defs><text><textPath href="#circ">3% DE CASHBACK · EM TODO PEDIDO NO SITE ·</textPath></text></svg>
+        <div class="disc"><div><span>3%</span><small>CASHBACK</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="mq a" aria-hidden="true"><div class="row" id="r1"><span>Hambúrguer na brasa</span><span>Rock&#8217;n Roll</span><span>Bacon crocante</span><span>Cheddar derretido</span><span>Pedido no WhatsApp</span></div></div>
+<div class="mq b" aria-hidden="true"><div class="row" id="r2"><span>Rock My Burger</span><span>Original Recife Style</span><span>Sem app</span><span>Sem cadastro</span><span>Pedido pronto</span></div></div>
+
+<section class="units" id="unidades">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">2 unidades em Recife</span><h2 id="uh">Escolha sua<br>unidade</h2></div>
+      <p>Toque na unidade que vai receber o pedido. Endereços e horários reais, do site oficial da loja.</p>
+    </div>
+    <div class="ugrid" id="ugrid"></div>
+  </div>
+</section>
+
+<section class="mani grain">
+  <div class="wrap">
+    <span class="eyebrow">A Rock</span>
+    <h2 id="mn">Hambúrguer artesanal na brasa, rock&#8217;n roll no talo e o pedido montado por você, chegando pronto no WhatsApp da unidade em menos de um minuto.</h2>
+    <div class="stats">
+      <div><b data-n="40">0</b><span>itens no cardápio</span></div>
+      <div><b data-n="2">0</b><span>unidades em Recife</span></div>
+      <div><b data-n="1">0</b><span>toque pra pedir</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gl" id="destaques">
+  <div class="pin" id="glpin">
+    <div class="wrap head"><span class="eyebrow">Os mais pedidos</span><div class="sh" style="margin-bottom:0"><h2 id="gh">Destaques<br>da casa</h2><p>Arraste a página: os três queridinhos do balcão passam por aqui.</p></div></div>
+    <div class="hz" id="hz"></div>
+  </div>
+</section>
+
+<section class="menu" id="cardapio">
+  <div class="wrap">
+    <div class="sh">
+      <div><span class="eyebrow">Peça direto</span><h2 id="mh">Cardápio</h2></div>
+      <p>Escolha os itens, ajuste a sacola e envie. Itens, preços e fotos do cardápio oficial.</p>
+    </div>
+    <div class="mw">
+      <div id="mcol">
+        <nav class="tabs" id="tabs"></nav>
+        <div id="msecs"></div>
+      </div>
+      <aside class="bag" id="bag" aria-label="Sua sacola">
+        <div class="bh"><h3>Sua sacola</h3><button class="x" id="bagx" aria-label="Fechar">X</button></div>
+        <div class="un">Unidade: <b id="bunit">Boa Viagem</b></div>
+        <div class="bl" id="bl"></div>
+        <div class="bf">
+          <div class="cmsg" style="color:#ff7a00">3% de cashback em todo pedido · promoção da loja</div>
+          
+          <input class="nm" id="cname" placeholder="Seu nome" autocomplete="name">
+          <textarea id="cobs" placeholder="Observações (sem cebola, ponto da carne...)"></textarea>
+          <div class="tot"><span>Subtotal</span><span id="tsub">R$ 0,00</span></div>
+          
+          <div class="tot g"><span>Total</span><span id="ttot">R$ 0,00</span></div>
+          <button class="send" id="send"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.94 9.94 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.5.06-1.13.09-1.82-.12a16 16 0 0 1-1.65-.6c-2.9-1.25-4.78-4.16-4.92-4.35-.14-.2-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.3.58-.37.78-.37h.56c.18 0 .43-.07.67.5.25.6.84 2.05.91 2.2.08.14.12.32.03.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.58.16.28.73 1.2 1.56 1.94 1.07.95 1.98 1.25 2.26 1.39.28.14.44.12.6-.07.17-.2.7-.8.9-1.08.18-.28.37-.23.62-.14.26.1 1.63.77 1.9.91.28.14.47.2.54.32.07.1.07.68-.18 1.37z"/></svg>Enviar pedido no WhatsApp</button>
+          <button class="clr" id="clr">Limpar sacola</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="grain">
+  <div class="wrap">
+    <div class="fin">
+      <h2 id="fh"><span class="ln"><span>Fome de</span></span><span class="ln"><span><span class="or">rock?</span></span></span></h2>
+      <p class="note"><b>Prévia de demonstração.</b> A Rock My Burger é uma hamburgueria real de Recife: cardápio, preços, endereços e fotos são os oficiais da loja, e o pedido vai de verdade para o WhatsApp da unidade escolhida. Site criado por <b>Marco Davi</b> como exemplo de cardápio digital com pedido pelo WhatsApp, sem backend.</p>
+    </div>
+    <div class="legal"><span>Prévia de demonstração · dados reais de rockmyburger.com.br e @rockmyburger.</span><span>Feito em Recife</span></div>
+  </div>
+</footer>
+
+<button class="fab" id="fab"><span id="fabN">0 itens</span><span id="fabT">R$ 0,00</span><span>Ver sacola →</span></button>
+<div class="ovl" id="ovl"></div>
+<div class="toast" id="toast"><span id="toastT">Adicionado</span></div>
+
+<script src="img-logo.js"></script>
+<script src="img-hero.js"></script>
+<script src="img-items-1.js"></script>
+<script src="img-items-2.js"></script>
+<script src="img-items-3.js"></script>
+<script src="img-items-4.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+"use strict";
+
+var MI=window.MI||{};
+var UNITS=[{id:'cg',n:'Campo Grande',c:'Recife',a:'R. Odorico Mendes, 434',h:'Abre às 18h',wa:'5581999528419'},{id:'bv',n:'Boa Viagem',c:'Recife',a:'Av. Conselheiro Aguiar, 4200 · Galeria Vitrine, Loja 06',h:'Abre às 17h',wa:'5581992244884'}];
+var CATS=[{id:'burgers',n:'Hambúrgueres',sub:'Artesanais na brasa'},{id:'combos',n:'Combos',sub:'Leve 2 e economize'},{id:'trios',n:'Trios',sub:'Burger + fritas + bebida'},{id:'basicos',n:'Básicos da Rock',sub:'O clássico de 80g'},{id:'acompanhamentos',n:'Acompanhamentos',sub:'Pra dividir'},{id:'bebidas',n:'Bebidas',sub:'Lata 350ml'}];
+var ITEMS=[
+{id:'combo-pop-rock',c:'combos',n:'Pop Rock | 2 X-Burgers Artesanais de 130g',d:'Dois X-Burgers com hambúrguer artesanal de 130g cada, queijo prato, maionese da casa, creme de milho e molho de churrasco artesanal. A combinação clássica da Rock em...',p:54.9,o:67.8,img:'combo-pop-rock',b:'-19%'},
+{id:'combo-provola-rock',c:'combos',n:'Provola Rock | 2 X-Burgers com Provolone de 130g',d:'Dois X-Burgers preparados com hambúrguer artesanal de 130g cada, queijo provolone, maionese da casa, creme de milho e molho de churrasco artesanal. A combinação...',p:57.9,o:71.8,img:'combo-provola-rock',b:'-19%'},
+{id:'combo-rock-star',c:'combos',n:'Rock Star | 2 X-Bacons Artesanais de 130g',d:'Dois X-Bacons preparados com hambúrguer artesanal de 130g cada, queijo prato, bacon crocante, maionese da casa, creme de milho e molho de churrasco artesanal. A...',p:58.9,o:73.8,img:'combo-rock-star',b:'-20%'},
+{id:'combo-orange-rock',c:'combos',n:'Orange Rock | 2 Cheddars Artesanais de 130g',d:'Dois Cheddars preparados com hambúrguer artesanal de 130g cada, bacon crocante, cream cheddar, maionese da casa, creme de milho e molho de churrasco artesanal. A...',p:58.9,o:73.8,img:'combo-orange-rock',b:'-20%'},
+{id:'combo-provola-bacon',c:'combos',n:'Provola Bacon | 2 X-Bacons com Provolone de 130g',d:'Dois X-Bacons preparados com hambúrguer artesanal de 130g cada, queijo provolone, bacon crocante, maionese da casa, creme de milho e molho de churrasco artesanal. A...',p:61.9,o:77.8,img:'combo-provola-bacon',b:'-20%'},
+{id:'combo-roda-punk',c:'combos',n:'Roda Punk | 2 Duplo X-Bacons Artesanais de 260g',d:'Dois duplo X-Bacons preparados com hambúrguer duas carnes artesanais, totalizando 260g cada,  queijo prato e bacon crocante em cada camada,  creme de milho, maionese...',p:84.9,o:105.8,img:'combo-roda-punk',b:'-20%'},
+{id:'combo-provola-duplo-bacon',c:'combos',n:'Provola Duplo Bacon | 2 Duplo X-Bacons com Provolone de 260g',d:'Dois duplo X-Bacons preparados com hambúrguer duas carnes artesanais, totalizando 260g cada,  queijo provolone e bacon crocante em cada camada,  creme de milho,...',p:90.9,o:113.8,img:'combo-provola-duplo-bacon',b:'-20%'},
+{id:'trio-pop-rock',c:'trios',n:'Trio Pop Rock | X-Burguer + Batata Frita + Bebida',d:'O trio completo da Rock! X-Burguer com hambúrguer artesanal, queijo prato, creme de milho, maionese da casa e molho de churrasco artesanal. Acompanha batata frita e...',p:46.9,img:'trio-pop-rock'},
+{id:'trio-provola-rock',c:'trios',n:'Trio Provola Rock | X-Burger Provolone + Batata Frita + Bebida',d:'O trio completo da Rock! X-Burger com hambúrguer artesanal de 130g, queijo provolone, creme de milho, maionese da casa e molho de churrasco artesanal. Acompanha...',p:48.9,img:'trio-provola-rock'},
+{id:'trio-rock-star',c:'trios',n:'Trio Rock Star | X-Bacon + Batata Frita + Bebida',d:'O trio completo da Rock! X-Bacon com hambúrguer artesanal, queijo prato, bacon crocante, creme de milho, maionese da casa e molho de churrasco artesanal. Acompanha...',p:49.9,img:'trio-rock-star'},
+{id:'trio-orange-rock',c:'trios',n:'Trio Orange Rock | Cheddar Bacon Burguer + Batata Frita + Bebida',d:'O trio cheddar da Rock! Hambúrguer artesanal com cheddar cremoso, bacon crocante, creme de milho, maionese da casa e molho de churrasco artesanal. Acompanha batata...',p:49.9,img:'trio-orange-rock'},
+{id:'trio-provola-bacon',c:'trios',n:'Trio Provola Bacon | X-Bacon com Provolone + Batata Frita + Bebida',d:'O trio completo da Rock! X-Bacon com hambúrguer artesanal de 130g, queijo provolone, bacon crocante, creme de milho, maionese da casa e molho de churrasco artesanal....',p:51.9,img:'trio-provola-bacon'},
+{id:'trio-rock-my-burger',c:'trios',n:'Trio Rock My Burger | X-Egg Bacon + Batata Frita + Bebida',d:'O trio completo da Rock! X-Egg Bacon com hambúrguer artesanal, queijo prato, ovo, bacon crocante, creme de milho e maionese da casa. Acompanha batata frita e uma...',p:52.9,img:'trio-rock-my-burger'},
+{id:'trio-roda-punk',c:'trios',n:'Trio Roda Punk | Duplo X-Bacon + Batata Frita + Bebida',d:'O trio completo da Rock com o peso do Roda Punk! Dois hambúrgueres artesanais de 130g cada, totalizando 260g de carne, com queijo prato e bacon crocante em cada...',p:65.9,img:'trio-roda-punk'},
+{id:'trio-rock-my-seboso',c:'trios',n:'Trio Rock My Seboso | X-Tudo + Batata Frita + Bebida',d:'Inspirado nos clássicos X-Tudo das ruas do Recife, o Rock My Seboso reúne um hambúrguer artesanal bovino de 130g e um hambúrguer de linguiça toscana de frango,...',p:66.9,img:'trio-rock-my-seboso'},
+{id:'trio-provola-duplo-bacon',c:'trios',n:'Trio Provola Duplo Bacon | Duplo X-Bacon com Provolone + Batata Frita + Bebida',d:'O trio completo da Rock com a força do Provola Duplo Bacon! Dois hambúrgueres artesanais de 130g cada, totalizando 260g de carne, com queijo provolone e bacon...',p:74.9,img:'trio-provola-duplo-bacon'},
+{id:'trio-tosca-rock',c:'trios',n:'Trio Tosca Rock | X-Burger de Toscana de Frango 130g + Batata Frita + Bebida',d:'O trio completo de toscana de frango! X-Burguer  de toscana de frango com 130g, queijo prato, creme de milho, maionese da casa e molho de churrasco artesanal....',p:44.9,img:'trio-tosca-rock'},
+{id:'pop-rock',c:'burgers',n:'Pop Rock | X-Burger Artesanal 130g',d:'O clássico da Rock! X-Burger com hambúrguer artesanal de 130g, queijo prato, creme de milho, maionese da casa e molho de churrasco artesanal. Uma combinação...',p:33.9,img:'pop-rock'},
+{id:'provola-rock',c:'burgers',n:'Provola Rock | X-Burger com Provolone 130g',d:'X-Burger com hambúrguer artesanal de 130g, queijo provolone, creme de milho, maionese da casa e molho de churrasco artesanal. Uma combinação que destaca o sabor...',p:35.9,img:'provola-rock'},
+{id:'rock-star',c:'burgers',n:'Rock Star | X-Bacon Artesanal 130g',d:'X-Bacon com hambúrguer artesanal de 130g, queijo prato, bacon crocante, creme de milho, maionese da casa e molho de churrasco artesanal. A combinação clássica da...',p:36.9,img:'rock-star'},
+{id:'orange-rock',c:'burgers',n:'Orange Rock | Cheddar Bacon Artesanal 130g',d:'Hambúrguer artesanal de 130g com cheddar cremoso, bacon crocante, creme de milho, maionese da casa e molho de churrasco artesanal. A cremosidade do cheddar combina...',p:36.9,img:'orange-rock'},
+{id:'provola-bacon',c:'burgers',n:'Provola Bacon | X-Bacon com Provolone 130g',d:'X-Bacon com hambúrguer artesanal de 130g, queijo provolone, bacon crocante, creme de milho, maionese da casa e molho de churrasco artesanal. O sabor característico do...',p:38.9,img:'provola-bacon'},
+{id:'rock-my-burger',c:'burgers',n:'Rock My Burger | X-Egg Bacon Artesanal 130g',d:'X-Egg Bacon com hambúrguer artesanal de 130g, queijo prato, ovo, bacon crocante, batata palha, creme de milho e maionese da casa. Uma combinação generosa que reúne a...',p:39.9,img:'rock-my-burger',b:'Leva o nome da casa'},
+{id:'roda-punk',c:'burgers',n:'Roda Punk | Duplo X-Bacon Artesanal 260g',d:'Duplo X-Bacon com dois hambúrgueres artesanais de 130g cada, totalizando 260g de carne, queijo prato e bacon crocante em cada camada, creme de milho, maionese da casa...',p:52.9,img:'roda-punk',b:'260g de carne'},
+{id:'rock-my-seboso',c:'burgers',n:'Rock My Seboso | X-Tudo Duplo 260g',d:'Inspirado nos clássicos X-Tudo das ruas do Recife, o Rock My Seboso reúne um hambúrguer artesanal bovino de 130g e um hambúrguer de toscana de frango de 130g, queijo...',p:53.9,img:'rock-my-seboso',b:'X-Tudo duplo'},
+{id:'provola-duplo-bacon',c:'burgers',n:'Provola Duplo Bacon | Duplo X-Bacon com Provolone 260g',d:'Duplo X-Bacon com dois hambúrgueres artesanais de 130g cada, totalizando 260g de carne, queijo provolone e bacon crocante em cada camada, creme de milho, maionese da...',p:56.9,img:'provola-duplo-bacon'},
+{id:'tosca-rock',c:'burgers',n:'Tosca Rock | X-Burger de Toscana de Frango 130g',d:'X-Burguer preparado com hambúrguer artesanal de linguiça toscana de frango de 130g, queijo prato, creme de milho, maionese da casa e molho de churrasco artesanal. Uma...',p:31.9,img:'tosca-rock'},
+{id:'basico-xburger',c:'basicos',n:'Rock Básico (X-Burger) 80 g',d:'Para quem ama o clássico sem abrir mão do sabor: hambúrguer artesanal de 80 g, queijo prato, creme de milho, maionese e molho de churrasco, em combinação suculenta e...',p:17.4,img:'basico-xburger'},
+{id:'basico-xburger-guarana',c:'basicos',n:'Rock Básico (X-Burger) + Guaraná 200 ml',d:'O clássico Rock Básico com hambúrguer artesanal de 80g, queijo prato, creme de milho, maionese da casa e molho de churrasco artesanal. Acompanhado de um Guaraná de...',p:20.4,img:'basico-xburger-guarana'},
+{id:'basico-xbacon',c:'basicos',n:'Bacon Básico (X-Bacon) 80 g',d:'Uma combinação marcante para os apaixonados por bacon: hambúrguer artesanal de 80 g, queijo prato, bacon crocante, creme de milho, maionese e molho de churrasco, com...',p:20.4,img:'basico-xbacon'},
+{id:'basico-xbacon-guarana',c:'basicos',n:'Bacon Básico (X-Bacon) + Guaraná 200 ml',d:'Uma opção completa e saborosa com Bacon Básico e Guaraná 200 ml: hambúrguer artesanal de 80 g, queijo prato, bacon crocante, creme de milho, maionese e molho de...',p:23.4,img:'basico-xbacon-guarana'},
+{id:'batata-frita',c:'acompanhamentos',n:'Batata Frita',d:'Batata frita',p:10.9,img:'batata-frita'},
+{id:'batata-punk',c:'acompanhamentos',n:'Batata Punk',d:'Batata frita com cream cheddar, coberta com bacon crocante',p:26.9,img:'batata-punk'},
+{id:'bacon-crocante-porcao',c:'acompanhamentos',n:'Bacon Crocante Porção',d:'Porção de bacon crocante',p:19.9,img:'bacon-crocante-porcao'},
+{id:'coca-cola-lata-350ml',c:'bebidas',n:'Coca-Cola Lata 350ml',d:'Refrigerante Coca-Cola Lata 350ml',p:9.9,img:'coca-cola-lata-350ml'},
+{id:'coca-cola-zero-lata-350ml',c:'bebidas',n:'Coca-Cola Zero Lata 350ml',d:'Refrigerante Coca-Cola Zero Lata 350ml',p:9.9,img:'coca-cola-zero-lata-350ml'},
+{id:'guarana-lata-350ml',c:'bebidas',n:'Guaraná Lata 350ml',d:'Guaraná lata 350ml',p:9.9,img:'guarana-lata-350ml'},
+{id:'guarana-zero-lata-350ml',c:'bebidas',n:'Guaraná Zero Lata 350ml',d:'Guaraná lata 350ml',p:9.9,img:'guarana-zero-lata-350ml'},
+{id:'sprite-lata-350ml',c:'bebidas',n:'Sprite Lata 350ml',d:'Refrigerante Sprite Lata 350ml',p:9.9,img:'sprite-lata-350ml'},
+{id:'sprite-zero-lata-350ml',c:'bebidas',n:'Sprite Zero Lata 350ml',d:'Refrigerante Sprite Lata 350ml',p:9.9,img:'sprite-zero-lata-350ml'},
+];
+var FEAT=[{id:'rock-my-burger',no:'01'},{id:'rock-my-seboso',no:'02'},{id:'roda-punk',no:'03'}];
+function byId(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i]}
+function money(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/(\d)(?=(\d{3})+(?!\d))/g,'$1.')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function $(i){return document.getElementById(i)}
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* imagens */
+function paintImgs(root){(root||document).querySelectorAll('img[data-mi]').forEach(function(im){var s=MI[im.getAttribute('data-mi')];if(s&&im.getAttribute('src')!==s)im.src=s})}
+
+/* unidades */
+var unit=UNITS[0].id;try{var su=localStorage.getItem('rmb_unit');if(su&&UNITS.some(function(u){return u.id===su}))unit=su}catch(e){}
+function unitName(){return UNITS.filter(function(u){return u.id===unit})[0].n}
+function unitWa(){return UNITS.filter(function(u){return u.id===unit})[0].wa}
+function renderUnits(){
+  $('ugrid').innerHTML=UNITS.map(function(u,i){return '<button class="unit'+(u.id===unit?' sel':'')+'" data-u="'+u.id+'"><span class="n">0'+(i+1)+'</span><h3>'+u.n+'</h3><small>'+u.a+' · '+u.h+'</small><div class="st"><span>'+(u.id===unit?'Unidade escolhida':'Escolher')+'</span><i></i></div></button>'}).join('');
+  $('bunit').textContent=unitName();
+}
+$('ugrid').addEventListener('click',function(e){var b=e.target.closest('.unit');if(!b)return;unit=b.getAttribute('data-u');try{localStorage.setItem('rmb_unit',unit)}catch(x){}renderUnits();toast('Unidade: '+unitName());if(window.gsap&&!reduce)gsap.fromTo(b,{scale:.97},{scale:1,duration:.5,ease:'elastic.out(1,.5)'})});
+renderUnits();
+
+/* menu */
+$('tabs').innerHTML=CATS.map(function(c){return '<button class="tab" data-go="'+c.id+'">'+c.n+'</button>'}).join('');
+function card(i){
+  return '<article class="pc'+(i.img?'':' noimg')+'" data-id="'+i.id+'">'+(i.b?'<span class="badge">'+esc(i.b)+'</span>':'')+'<div><h4>'+esc(i.n)+'</h4><p>'+esc(i.d)+'</p></div>'+(i.img?'<div class="ph"><img data-mi="'+i.img+'" alt="'+esc(i.n)+'" loading="lazy" width="132" height="132"></div>':'')+'<div class="ft"><span class="price">'+(i.o?'<s>'+money(i.o)+'</s>':'')+money(i.p)+'</span><button class="add" data-add="'+i.id+'">Adicionar +</button></div></article>';
+}
+$('msecs').innerHTML=CATS.map(function(c){return '<section class="msec" id="m-'+c.id+'"><h3>'+c.n+'<small>'+c.sub+'</small></h3><div class="pg">'+ITEMS.filter(function(i){return i.c===c.id}).map(card).join('')+'</div></section>'}).join('');
+$('hz').innerHTML=FEAT.map(function(f){var i=byId(f.id);return '<article class="card" data-id="'+i.id+'"><div class="fr"><img data-mi="'+i.img+'" alt="'+esc(i.n)+'" width="560" height="560"></div><div class="tx"><div><span class="no">'+f.no+' / 03</span><h3>'+esc(i.n)+'</h3><p>'+esc(i.d)+'</p></div><div><div class="pr">'+money(i.p)+'</div><button class="add sm" data-add="'+i.id+'" style="margin-top:12px">Adicionar +</button></div></div></article>'}).join('');
+paintImgs();
+
+/* carrinho */
+var items={};try{items=JSON.parse(localStorage.getItem('rmb_cart')||'{}')||{}}catch(e){items={}}
+Object.keys(items).forEach(function(k){if(!byId(k))delete items[k]});
+function save(){try{localStorage.setItem('rmb_cart',JSON.stringify(items))}catch(e){}render()}
+function count(){var n=0;for(var k in items)n+=items[k];return n}
+function sub(){var t=0;for(var k in items)t+=items[k]*byId(k).p;return t}
+function disc(){return 0}
+var toastT;function toast(t){var el=$('toast');$('toastT').textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('on')},1800)}
+function render(){
+  var n=count(),s=sub(),d=disc(),tot=s-d;
+  $('cartN').textContent=n;$('fabN').textContent=n+(n===1?' item':' itens');$('fabT').textContent=money(tot);
+  $('fab').classList.toggle('on',n>0);
+  $('tsub').textContent=money(s);$('ttot').textContent=money(tot);
+  var ids=Object.keys(items);
+  $('bl').innerHTML=ids.length?ids.map(function(k){var i=byId(k);return '<div class="ci"><div class="im">'+(i.img?'<img data-mi="'+i.img+'" alt="">':'')+'</div><div><div class="cn">'+esc(i.n)+'</div><div class="cp">'+money(i.p)+' cada</div><div class="q"><button data-q="-1" data-id="'+k+'" aria-label="Menos">-</button><span>'+items[k]+'</span><button data-q="1" data-id="'+k+'" aria-label="Mais">+</button></div></div><div class="ct2">'+money(i.p*items[k])+'</div></div>'}).join(''):'<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><div>Sua sacola está vazia</div>Adicione itens do cardápio</div>';
+  paintImgs($('bl'));
+}
+function flyTo(btn){
+  if(!window.gsap||reduce)return;
+  var host=btn.closest('[data-id]');var im=host&&host.querySelector('img');if(!im||!im.src)return;
+  var r=im.getBoundingClientRect(),target=($('bag').getBoundingClientRect().width&&window.innerWidth>1000?$('bag'):$('bagbtn')).getBoundingClientRect();
+  var f=document.createElement('div');f.className='fly';f.innerHTML='<img alt="">';f.firstChild.src=im.src;document.body.appendChild(f);
+  gsap.set(f,{x:r.left+r.width/2-30,y:r.top+r.height/2-30,scale:r.width>120?1.6:1});
+  gsap.to(f,{x:target.left+target.width/2-30,y:target.top+40,scale:.4,rotate:18,opacity:.4,duration:.8,ease:'power3.inOut',onComplete:function(){f.remove()}});
+}
+function add(id,btn){items[id]=(items[id]||0)+1;save();toast(byId(id).n+' na sacola');var nb=$('cartN');nb.classList.remove('bump');void nb.offsetWidth;nb.classList.add('bump');if(btn)flyTo(btn)}
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-add]');if(a){add(a.getAttribute('data-add'),a);return}
+  var q=e.target.closest('[data-q]');if(q){var id=q.getAttribute('data-id');items[id]=(items[id]||0)+(+q.getAttribute('data-q'));if(items[id]<=0)delete items[id];save()}
+});
+$('clr').onclick=function(){items={};save()};
+$('send').onclick=function(){
+  if(!count()){toast('Adicione algo primeiro');return}
+  var L=['*Novo pedido - ROCK MY BURGER (prévia)*','Unidade: '+unitName(),''];
+  Object.keys(items).forEach(function(k){var i=byId(k);L.push(items[k]+'x '+i.n+' - '+money(i.p*items[k]))});
+  L.push('');
+  L.push('*Total: '+money(sub())+'*');
+  var nm=$('cname').value.trim(),ob=$('cobs').value.trim();if(nm)L.push('Nome: '+nm);if(ob)L.push('Obs: '+ob);
+  window.open('https://wa.me/'+unitWa()+'?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
+};
+var lenis=null;
+function openBag(){$('bag').classList.add('on');$('ovl').classList.add('on');if(lenis)lenis.stop();document.body.style.overflow='hidden'}
+function closeBag(){$('bag').classList.remove('on');$('ovl').classList.remove('on');if(lenis)lenis.start();document.body.style.overflow=''}
+$('bagbtn').onclick=function(){if(window.innerWidth<=1000)openBag();else scrollToEl($('bag'))};
+$('fab').onclick=openBag;$('ovl').onclick=closeBag;$('bagx').onclick=closeBag;
+render();
+
+/* navegação */
+var scrollToEl=function(t,off){var y=t.getBoundingClientRect().top+window.scrollY-(off||0);window.scrollTo({top:y,behavior:'smooth'})};
+$('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;var t=$('m-'+b.getAttribute('data-go'));if(lenis)lenis.scrollTo(t,{offset:-130,duration:1.2});else scrollToEl(t,130)});
+function spy(){var cur=CATS[0].id;CATS.forEach(function(c){var el=$('m-'+c.id);if(el.getBoundingClientRect().top<190)cur=c.id});document.querySelectorAll('.tab').forEach(function(t){t.classList.toggle('on',t.getAttribute('data-go')===cur)})}
+addEventListener('scroll',spy,{passive:true});spy();
+var hd=$('hd'),lastY=0;
+addEventListener('scroll',function(){var y=window.scrollY;hd.classList.toggle('solid',y>60);var hide=y>lastY&&y>400;hd.classList.toggle('hide',hide);document.documentElement.style.setProperty('--tt',hide?'12px':'74px');lastY=y},{passive:true});
+
+/* animações */
+var ld=$('ld');
+if(!window.gsap||!window.ScrollTrigger||reduce){ld.style.display='none';
+  $('mn').querySelectorAll('.w').forEach(function(w){w.style.opacity=1});
+  document.querySelectorAll('.stats b').forEach(function(b){b.textContent=b.getAttribute('data-n')});
+  addEventListener('scroll',function(){$('prog').style.transform='scaleX('+(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'},{passive:true});
+  return;
+}
+gsap.registerPlugin(ScrollTrigger);
+if(window.Lenis&&matchMedia('(pointer:fine)').matches){
+  lenis=new Lenis({duration:1.15,easing:function(t){return Math.min(1,1.001-Math.pow(2,-10*t))}});
+  lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0);
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href');if(id.length<2)return;var t=document.querySelector(id);if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{offset:-10,duration:1.4}):scrollToEl(t,10)})});
+var skew=0,last=0;
+ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){gsap.set($('prog'),{scaleX:s.progress});skew=gsap.utils.clamp(-6,6,s.getVelocity()/-260)}});
+/* palavras do manifesto */
+var mn=$('mn');mn.innerHTML=mn.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(' ');
+gsap.to('.mani .w',{opacity:1,stagger:.12,ease:'none',scrollTrigger:{trigger:'.mani',start:'top 70%',end:'bottom 70%',scrub:.6}});
+/* contadores */
+document.querySelectorAll('.stats b').forEach(function(b){var o={v:0},to=+b.getAttribute('data-n');gsap.to(o,{v:to,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:b,start:'top 88%'},onUpdate:function(){b.textContent=Math.round(o.v)}})});
+/* loader + hero */
+var cnt={v:0};
+gsap.set('.ld .nm i',{yPercent:110});
+var tl=gsap.timeline({defaults:{ease:'expo.out'}});
+tl.to('.ld .nm i',{yPercent:0,duration:1,stagger:.1},0.05)
+.to(cnt,{v:100,duration:1,ease:'power2.inOut',onUpdate:function(){$('ct').textContent=String(Math.round(cnt.v)).padStart(2,'0')+'%'}},0)
+.to($('bar'),{scaleX:1,duration:1,ease:'power2.inOut'},0)
+.to('.ld .nm i',{yPercent:-120,duration:.6,stagger:.05,ease:'expo.in'},1.15)
+.to(ld,{clipPath:'inset(0 0 100% 0)',duration:.9,ease:'expo.inOut'},1.4)
+.set(ld,{display:'none'})
+.from('#htag',{y:30,opacity:0,rotate:-4,duration:.8},'-=.55')
+.from('#h1 .ln>span',{yPercent:115,rotate:3,duration:1.2,stagger:.12},'<')
+.from('.hero .lead,.hero .hbtns>*',{y:40,opacity:0,duration:1,stagger:.12},'-=.8')
+.from('#hfr',{clipPath:'inset(0 0 100% 0)',scale:.92,duration:1.3,ease:'expo.inOut'},'-=1.3')
+.from('.hero .chip',{scale:0,rotate:-30,duration:.9,stagger:.12,ease:'back.out(1.7)'},'-=.5')
+.from('.stamp .disc',{scale:0,rotate:-90,duration:1,ease:'back.out(1.5)'},'-=.7')
+.from('header.top',{yPercent:-120,duration:.8},'-=1');
+gsap.set(ld,{display:'grid'});
+/* parallax */
+gsap.to('#hfr img',{yPercent:8,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+gsap.utils.toArray('.hero .fl').forEach(function(e,i){gsap.to(e,{yPercent:(i%2?-1:1)*40,rotate:'+=10',ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}})});
+gsap.to('.hero .slash',{xPercent:16,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+/* marquees com skew pela velocidade */
+var r1=$('r1'),r2=$('r2');[r1,r2].forEach(function(r){r.innerHTML=r.innerHTML+r.innerHTML+r.innerHTML});
+var x1=0,x2=-1;
+gsap.ticker.add(function(){var w1=r1.scrollWidth/3,w2=r2.scrollWidth/3;x1-=1.5+Math.abs(skew)*3;if(x2===-1)x2=-w2;x2+=1.5+Math.abs(skew)*3;if(x1<=-w1)x1+=w1;if(x2>=0)x2-=w2;gsap.set(r1,{x:x1,skewX:skew*2});gsap.set(r2,{x:x2,skewX:skew*2});skew*=.92});
+/* títulos e blocos */
+['#uh','#gh','#mh'].forEach(function(s){gsap.from(s,{yPercent:40,opacity:0,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:s,start:'top 88%'}})});
+gsap.utils.toArray('.unit').forEach(function(u,i){gsap.from(u,{y:90,opacity:0,rotate:i%2?2:-2,duration:1.2,delay:i*.1,ease:'expo.out',scrollTrigger:{trigger:'#ugrid',start:'top 85%'}})});
+gsap.utils.toArray('.pc').forEach(function(c,i){gsap.from(c,{y:60,opacity:0,duration:.9,delay:(i%2)*.08,ease:'expo.out',scrollTrigger:{trigger:c,start:'top 92%'}})});
+gsap.from('#fh .ln>span',{yPercent:115,rotate:4,duration:1.3,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'footer',start:'top 75%'}});
+/* galeria horizontal fixada */
+var mm=gsap.matchMedia();
+mm.add('(min-width:861px)',function(){var hz=$('hz');
+  var tw=gsap.to(hz,{x:function(){return -(hz.scrollWidth-window.innerWidth)},ease:'none',scrollTrigger:{trigger:'#glpin',start:'top top',end:function(){return '+='+(hz.scrollWidth-window.innerWidth+200)},pin:true,scrub:.8,invalidateOnRefresh:true,anticipatePin:1}});
+  gsap.utils.toArray('.card .fr').forEach(function(f){gsap.from(f,{clipPath:'inset(0 100% 0 0)',scrollTrigger:{trigger:f,containerAnimation:tw,start:'left 95%',end:'left 55%',scrub:true}});gsap.fromTo(f.querySelector('img'),{xPercent:-6},{xPercent:6,ease:'none',scrollTrigger:{trigger:f,containerAnimation:tw,start:'left right',end:'right left',scrub:true}})});
+});
+mm.add('(max-width:860px)',function(){gsap.utils.toArray('.card .fr').forEach(function(f){gsap.from(f,{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 85%'}})})});
+mm.add('(min-width:1001px)',function(){gsap.from('.bag',{x:60,opacity:0,duration:1.1,ease:'expo.out',clearProps:'all',scrollTrigger:{trigger:'.mw',start:'top 80%'}})});
+/* botões magnéticos e cursor */
+document.querySelectorAll('.mg').forEach(function(b){b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.5,ease:'power3.out'})});b.addEventListener('mouseleave',function(){gsap.to(b,{x:0,y:0,duration:.9,ease:'elastic.out(1,.4)'})})});
+if(matchMedia('(pointer:fine)').matches){
+  var cur=$('cur'),cx=gsap.quickTo(cur,'x',{duration:.45,ease:'power3'}),cy=gsap.quickTo(cur,'y',{duration:.45,ease:'power3'});
+  addEventListener('mousemove',function(e){cx(e.clientX);cy(e.clientY)});
+  document.querySelectorAll('.card .fr,.hfig .frame').forEach(function(f){f.addEventListener('mouseenter',function(){gsap.to(cur,{scale:1,duration:.5,ease:'expo.out'})});f.addEventListener('mouseleave',function(){gsap.to(cur,{scale:0,duration:.4})})});
+}
+addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>
